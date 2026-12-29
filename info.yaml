@@ -1,0 +1,58 @@
+# Tiny Tapeout project information
+project:
+  title:        "On-Chip Oscilloscope with Adaptive Clocking in 130 nm CMOS"
+  author:       "Hollis Francis"
+  discord:      ".mathprofessor"
+  description:  "Built to trace its own supply droop in steps of about 0.4 ns, show the timing failure it causes and rescue it, pull 64 ring oscillators into step and time 13 kinds of gates and 7 adders"
+  language:     "Verilog"
+  clock_hz:     50000000
+
+  # How many tiles your design occupies? A single tile is about 167x108 uM.
+  tiles: "1x1"
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_herrhollis_si_characterisation"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  source_files:
+    - "project.v"
+    - "cells.v"
+    - "rings.v"
+    - "adders.v"
+    - "si_core.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+pinout:
+  # Inputs
+  ui[0]: "data in 0"
+  ui[1]: "data in 1"
+  ui[2]: "data in 2"
+  ui[3]: "data in 3"
+  ui[4]: "data in 4"
+  ui[5]: "data in 5"
+  ui[6]: "data in 6"
+  ui[7]: "data in 7"
+
+  # Outputs
+  uo[0]: "data out 0"
+  uo[1]: "data out 1"
+  uo[2]: "data out 2"
+  uo[3]: "data out 3"
+  uo[4]: "data out 4"
+  uo[5]: "data out 5"
+  uo[6]: "data out 6"
+  uo[7]: "data out 7"
+
+  # Bidirectional pins
+  uio[0]: "done (output, 1 = measurement finished)"
+  uio[1]: "ring / 256 (output, for a frequency counter)"
+  uio[2]: "address 0 (input)"
+  uio[3]: "address 1 (input)"
+  uio[4]: "address 2 (input)"
+  uio[5]: "write (input, rising edge stores data in)"
+  uio[6]: "late (output, the last path test missed its deadline)"
+  uio[7]: "sound (output, ring / 2^21, for the audio Pmod)"
+
+# Do not change!
+yaml_version: 6
